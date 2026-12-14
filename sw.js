@@ -1,4 +1,4 @@
-const CACHE='my-shift-2040-v822';
+const CACHE='my-shift-2040-v823';
 const CORE=['./index.html','./manifest.webmanifest','./icon.svg','./data/official_calendar.json','./version.json'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(async cache=>{await cache.add(new Request('./index.html',{cache:'reload'}));for(const url of CORE.slice(1)){try{await cache.add(new Request(url,{cache:'reload'}))}catch(e){}}}).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('my-shift-2040-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
